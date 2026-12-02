@@ -18,7 +18,7 @@ argument-hint: [--year 2026] [--name Alex] [--lang en|it] [--chat <export zip>] 
    ```
 
    This opens the page in their browser. stdout is the page path. Files go to `~/claude-wrapped/` (`--out <dir>` changes it). Large histories take a minute or two.
-5. Tell them: press **Save video** (in Italian the button reads **Scarica video**) for the MP4 (keep the tab in front, about 40 seconds), or tap a frame for a PNG. Skill names appear on screen, so they should look before posting. Give their hours and top model without spoiling the personality. Relay any "Skipped N automated sessions" line.
+5. Tell them: press **Save video** (Italian: **Scarica video**), keep the tab in front for about 40 seconds, then press **Save the file** (**Salva il file**) to get the MP4, or tap a frame for a PNG. Skill names appear on screen, so they should look before posting. Give their hours and top model without spoiling the personality. Relay any "Skipped N automated sessions" line.
 6. If `coverage.partial` is true in the JSON, say the history starts on `coverage.codeFirstDay`, and that `"cleanupPeriodDays": 400` in `~/.claude/settings.json` keeps a full year. Do not edit their settings unless asked.
 
 ## Publish as an Artifact

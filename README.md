@@ -29,7 +29,7 @@ Claude ti chiede il permesso di eseguire i comandi: accetta.
 /claude-wrapped Chiamami Marco, in italiano
 ```
 
-**3. Scarica il video.** Si apre una pagina nel browser. Premi **Scarica video** e lascia la scheda in primo piano per circa 40 secondi. Per salvare una singola schermata come immagine, toccala in fondo alla pagina.
+**3. Scarica il video.** Si apre una pagina nel browser. Premi **Scarica video**, lascia la scheda in primo piano per circa 40 secondi, poi premi **Salva il file**. Per salvare una singola schermata come immagine, toccala in fondo alla pagina.
 
 **4. Pubblica** il video e tagga **@pietropigaai**.
 
@@ -64,7 +64,7 @@ Aggiungi `"cleanupPeriodDays": 400` a `.claude/settings.json` nella tua home, op
 
 ## English
 
-Your year with Claude as a 38-second vertical film, made to be posted. Type `/claude-wrapped` in Claude Code: the history already on your computer becomes ten animated scenes in black and white. Press **Save video** for a 1080x1920 MP4 with sound, or tap any frame to save it as PNG.
+Your year with Claude as a 38-second vertical film, made to be posted. Type `/claude-wrapped` in Claude Code: the history already on your computer becomes ten animated scenes in black and white. Press **Save video**, wait for the recording, then **Save the file** for a 1080x1920 MP4 with sound, or tap any frame to save it as PNG.
 
 Unofficial fan project, not affiliated with Anthropic or Spotify.
 

@@ -322,7 +322,7 @@ function tick(ms) {
 function ui() {
   $('bPlay').textContent = playing ? L('Pausa', 'Pause') : L('Guarda', 'Play');
   $('bSound').textContent = soundOn ? L('Audio sì', 'Sound on') : L('Audio no', 'Sound off');
-  $('bVideo').textContent = L('Scarica video', 'Save video');
+  $('bVideo').textContent = video ? L('Salva il file', 'Save the file') : L('Scarica video', 'Save video');
   $('bShot').textContent = L('Salva schermata', 'Save frame');
   $('bVideo').hidden = $('bShot').hidden = !canSave;
   for (const id of ['bPlay', 'bSound', 'bVideo', 'bShot']) $(id).disabled = recording;
@@ -356,8 +356,9 @@ async function record() {
   if (hidden) return say(L('Registrazione interrotta: la scheda è passata in secondo piano. Riprova.', 'Recording stopped because the tab was hidden. Try again.'));
   const ext = type.startsWith('video/mp4') ? 'mp4' : 'webm';
   video = { blob: new Blob(parts, { type: type.split(';')[0] }), name: `claude-wrapped-${D.year}.${ext}` };
-  // inside an Artifact a save has to come from a click, so ask for one
-  if (dl) say(L('Video pronto. Premi “Scarica video” per salvarlo.', 'Video ready. Press “Save video” to keep it.')); else await save(video.blob, video.name);
+  // browsers block a download that starts long after the click, so the save takes a second press
+  $('bVideo').textContent = L('Salva il file', 'Save the file');
+  say(L('Video pronto. Premi “Salva il file”.', 'Video ready. Press “Save the file”.'));
   if (ext === 'webm') say(L('Questo browser produce solo WebM. Per Instagram usa Chrome o Safari.', 'This browser only makes WebM. Use Chrome or Safari for Instagram.'));
 }
 function thumbs() {
