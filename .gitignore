@@ -1,0 +1,5 @@
+# generated pages contain your history
+claude-wrapped-*.json
+claude-wrapped-*.html
+out/
+.DS_Store
