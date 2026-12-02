@@ -1,6 +1,6 @@
 ---
 name: claude-wrapped
-description: Use when someone says "claude wrapped", "/claude-wrapped", "my year with Claude", "il mio anno con Claude", or asks for a Spotify Wrapped style recap of how they used Claude. Reads the local Claude Code history (plus an optional claude.ai export), builds a self-contained story page in a Dark Matte / White Matte look, and can publish it as a private Claude Artifact.
+description: Use when someone says "claude wrapped", "/claude-wrapped", "my year with Claude", "il mio anno con Claude", or asks for a Spotify Wrapped style recap of how they used Claude. Reads the local Claude Code history (plus an optional claude.ai export), builds an animated 9:16 black and white film with MP4 and PNG export for Instagram, and can publish it as a private Claude Artifact.
 argument-hint: [--year 2026] [--name Alex] [--lang en|it] [--chat <export zip>] [--safe]
 ---
 
@@ -14,11 +14,11 @@ argument-hint: [--year 2026] [--name Alex] [--lang en|it] [--chat <export zip>] 
 4. Run:
 
    ```bash
-   node "<this skill folder>/scripts/wrapped.mjs" --lang en --no-open
+   node "<this skill folder>/scripts/wrapped.mjs" --lang en
    ```
 
-   stdout is the page path. Files go to `~/claude-wrapped/` (`--out <dir>` changes it). Large histories take a minute or two.
-5. Tell them their hours and top model, without spoiling the personality. Relay any "Skipped N automated sessions" line.
+   This opens the page in their browser. stdout is the page path. Files go to `~/claude-wrapped/` (`--out <dir>` changes it). Large histories take a minute or two.
+5. Tell them: press **Save video** for the MP4 (keep the tab in front, about 40 seconds), or tap a frame for a PNG. Skill names appear on screen, so they should look before posting. Give their hours and top model without spoiling the personality. Relay any "Skipped N automated sessions" line.
 6. If `coverage.partial` is true in the JSON, say the history starts on `coverage.codeFirstDay`, and that `"cleanupPeriodDays": 400` in `~/.claude/settings.json` keeps a full year. Do not edit their settings unless asked.
 
 ## Publish as an Artifact
@@ -27,7 +27,7 @@ Only when they ask for an artifact or a link, and the Artifact tool is available
 
 1. Build with `--safe`. It removes the first prompt, project names, chat titles, MCP servers, subagent types and `plugin:skill` names. Leave `--safe` out only if they ask for the full version.
 2. Read the JSON next to the page and check nothing sensitive is left (skill and command names are still listed).
-3. Publish `claude-wrapped-<year>[-safe].artifact.html` (the `.artifact.html` file, not the `.html` one) with `capabilities: {"downloads": true}` so the share card can be saved. It starts private.
+3. Publish `claude-wrapped-<year>[-safe].artifact.html` (the `.artifact.html` file, not the `.html` one) with `capabilities: {"downloads": true}` so video and frames can be saved. It starts private.
 
 ## What is counted
 
@@ -45,5 +45,5 @@ Reads `~/.claude/projects/**.jsonl`, `history.jsonl`, `stats-cache.json` (or `CL
 ## Files
 
 - `scripts/`: scanner and stats (Node, no dependencies).
-- `assets/template.html`: the whole page. Open it with `#demo`, or unfilled, to see sample data.
+- `assets/template.html`: scenes, player, sound and export, all drawn on one canvas. Open it unfilled to see sample data. Text, project names and prompts from the history must never be drawn on a frame.
 - `test/`: `node --test test/*.test.mjs`
