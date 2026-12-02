@@ -1,5 +1,69 @@
 # Claude Wrapped
 
+## 🇮🇹 Guida rapida in italiano
+
+Skill di [@pietropigaai](https://www.tiktok.com/@pietropigaai). Crea il tuo Wrapped di Claude: un video verticale da pubblicare su TikTok o Instagram, con i **tuoi** dati e il **tuo** nome.
+
+### Cosa ti serve
+
+- Un computer (non il telefono).
+- [Claude Code](https://claude.com/claude-code), nel terminale oppure nella scheda **Code** dell'app desktop di Claude. La chat normale non basta.
+- Di averlo già usato su quel computer: la skill riassume la cronologia che trova lì.
+- [Node.js](https://nodejs.org) 18 o più recente.
+- [Git](https://git-scm.com/downloads).
+- Google Chrome aggiornato, per scaricare il video in MP4.
+
+### Passaggi
+
+**1. Installa.** Apri Claude Code e incolla questo messaggio:
+
+```text
+Installa la skill da https://github.com/Rns-lab/claude-wrapped nella cartella .claude/skills/claude-wrapped della mia home. Se mancano Node.js o Git, dimmi come installarli.
+```
+
+Claude ti chiede il permesso di eseguire i comandi: accetta.
+
+**2. Apri una nuova chat** e scrivi (con il tuo nome):
+
+```text
+/claude-wrapped Chiamami Marco, in italiano
+```
+
+**3. Scarica il video.** Si apre una pagina nel browser. Premi **Scarica video** e lascia la scheda in primo piano per circa 40 secondi. Per salvare una singola schermata come immagine, toccala in fondo alla pagina.
+
+**4. Pubblica** il video e tagga **@pietropigaai**.
+
+### Se qualcosa non va
+
+| Problema | Soluzione |
+|---|---|
+| `/claude-wrapped` non compare | Chiudi e riapri Claude Code, poi apri una nuova chat |
+| La pagina non si apre da sola | Chiedi a Claude: "dimmi dov'è il file claude-wrapped e aprilo". È nella cartella `claude-wrapped` della tua home |
+| La pagina si apre in un altro browser | Apri il file `.html` con Google Chrome |
+| Il video è `.webm` invece di `.mp4` | Usa Google Chrome aggiornato |
+| "No history" o numeri a zero | Su quel computer non c'è cronologia di Claude Code per l'anno |
+| I numeri sembrano bassi | Claude Code di base cancella le sessioni dopo 30 giorni. Vedi sotto |
+
+### Prima di pubblicare
+
+Nessuna schermata mostra i tuoi prompt, i nomi dei progetti o i titoli delle chat. I **nomi delle skill e dei comandi** invece compaiono: guarda il video prima di postarlo.
+
+La cronologia viene letta sul tuo computer. La pagina scarica solo un font da Google Fonts.
+
+### Aggiornare
+
+```text
+Aggiorna la skill claude-wrapped con git pull
+```
+
+### Per avere l'anno completo la prossima volta
+
+Aggiungi `"cleanupPeriodDays": 400` a `.claude/settings.json` nella tua home, oppure chiedi a Claude di farlo.
+
+---
+
+## English
+
 Your year with Claude as a 38-second vertical film, made to be posted. Type `/claude-wrapped` in Claude Code: the history already on your computer becomes ten animated scenes in black and white. Press **Save video** for a 1080x1920 MP4 with sound, or tap any frame to save it as PNG.
 
 Unofficial fan project, not affiliated with Anthropic or Spotify.
@@ -62,4 +126,4 @@ Claude Code deletes old sessions after 30 days by default. To keep more, add to 
 
 ## Credits and license
 
-MIT, see [LICENSE](LICENSE). History reader by Nate Herk. Type is [Archivo](https://fonts.google.com/specimen/Archivo).
+MIT, see [LICENSE](LICENSE). Skill by [@pietropigaai](https://www.tiktok.com/@pietropigaai). History reader by Nate Herk. Type is [Archivo](https://fonts.google.com/specimen/Archivo).

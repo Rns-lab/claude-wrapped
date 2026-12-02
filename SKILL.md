@@ -9,7 +9,7 @@ argument-hint: [--year 2026] [--name Alex] [--lang en|it] [--chat <export zip>] 
 ## Run it
 
 1. `node --version` must be 18 or newer. If missing, point to nodejs.org and stop.
-2. Pick `--lang it` if the user writes Italian, otherwise `--lang en`. Pass `--name` if you know what they like to be called.
+2. Pick `--lang it` if the user writes Italian, otherwise `--lang en`. The name appears on the film: pass `--name` with what they like to be called. If they did not say and you do not know, ask them once before running. Never use the name of the skill's author.
 3. A claude.ai export is optional (`--chat <zip, folder or conversations.json>`). If they say they downloaded it but give no path, find the newest `data-*.zip` in Downloads, name it, and confirm before reading it.
 4. Run:
 

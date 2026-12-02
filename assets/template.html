@@ -31,6 +31,7 @@ footer{color:var(--dim);font-size:12px;text-align:center}
 </main>
 
 <script>
+const MAKER = '@pietropigaai'; // who made the skill; shown on the final card
 const REAL = /*__WRAPPED_DATA__*/null;
 const DEMO = !REAL || location.hash === '#demo';
 function demoData() {
@@ -268,7 +269,8 @@ function scenes() {
       text(c, v, 990, y, 60, { align: 'right', alpha: a, max: 530 });
       c.fillStyle = `rgba(242,242,240,${.18 * a})`; c.fillRect(90, y + 42, 900, 2);
     });
-    text(c, '/CLAUDE-WRAPPED', 90, 1608, 26, { align: 'left', alpha: .4 * up(10), track: .16 });
+    text(c, '/CLAUDE-WRAPPED', 90, 1608, 26, { align: 'left', alpha: .45 * up(10), track: .16 });
+    text(c, `BY ${MAKER.toUpperCase()}`, 990, 1608, 26, { align: 'right', alpha: .85 * up(10), track: .12, max: 480 });
   });
   return list;
 }
@@ -381,7 +383,7 @@ function start() {
   paint(); thumbs(); ui();
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true);
 }
-$('foot').textContent = L('Generato dalla cronologia locale di Claude. Progetto di fan, non affiliato ad Anthropic o Spotify.', 'Made from local Claude history. Fan project, not affiliated with Anthropic or Spotify.') + (DEMO ? ' · demo' : '');
+$('foot').textContent = L(`Skill di ${MAKER}. Generato dalla cronologia locale di Claude. Progetto di fan, non affiliato ad Anthropic o Spotify.`, `Skill by ${MAKER}. Made from local Claude history. Fan project, not affiliated with Anthropic or Spotify.`) + (DEMO ? ' · demo' : '');
 document.documentElement.lang = D.lang || 'en';
 // wait briefly for the web font (offline the fallback is used), then play
 Promise.race([document.fonts?.load(font(100)), new Promise(r => setTimeout(r, 1500))]).catch(() => {}).then(start);
